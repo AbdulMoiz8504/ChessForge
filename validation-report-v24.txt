@@ -1,0 +1,22 @@
+ChessForge V24 validation report
+Date: 2026-12-29
+
+PASS — extracted inline JavaScript syntax (`node --check`).
+PASS — 12 targeted V24 regression assertions: supplied-piece drag transform, pointer recovery, reduced piece scale, IndexedDB versioned index repair, FileReader chunk fallback, gzip decompression path, CSV parsing and puzzle normalization aliases.
+PASS — Lichess-style CSV row normalization sample.
+PASS — custom JSON alias normalization sample.
+PASS — quoted CSV field parsing sample.
+PASS — HTML parser: 153 IDs, no duplicates.
+PASS — CSS parser: zero parse errors.
+PASS — source package assets: 12 supplied chess piece PNGs retained.
+
+NOT RUN — Chromium runtime. A headless Chromium launch was attempted but stalled before DOM output.
+NOT RUN — physical Android / Realme RMX3760 testing.
+NOT RUN — actual IndexedDB import against browser storage, cancellation, quota exhaustion, and multi-million row dataset.
+NOT RUN — real touch/pointer drag on device.
+
+Root cause addressed in source: V23 assigned pixel `left/top` while retaining the existing square percentage `transform`; both offsets compounded and moved the original piece away from the finger. V24 replaces the transform with one board-relative translate3d, following V21's original-node strategy.
+
+Import compatibility changes: FileReader chunk fallback for environments without Blob.stream; JSON array and object wrapper import; JSONL/NDJSON; case-insensitive CSV header aliases; gzip CSV/JSON decompression when supported; explicit extraction guidance for Zstandard/BZip2/XZ. IndexedDB database version 2 creates missing indexes without clearing stored records.
+
+Release status: build package and static checks are ready for user device testing; not yet certified as Android-runtime verified.

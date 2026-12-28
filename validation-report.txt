@@ -1,0 +1,26 @@
+ChessForge V21 validation report
+Date: 2026-12-29
+
+Passed:
+- Node.js syntax check of all inline JavaScript.
+- tinycss2 stylesheet parse: zero parse errors.
+- BeautifulSoup HTML parse completed.
+- No duplicate HTML IDs found.
+- 10 expected application sections found.
+- Five primary navigation entries found: Home, Train, Coach, Games, Brain.
+- Three Coach tabs found: Overview, Blunders, Tactics.
+- 12 individual piece PNG assets present and embedded as data URIs.
+- Seven user reference screenshots retained with semantic filenames.
+- manifest.webmanifest parses as valid JSON.
+- ZIP integrity checked after packaging.
+
+Not completed:
+- Interactive Chromium test. Chromium did not finish startup in this environment (timeout).
+- Live Chess.com public API test with a username.
+- Physical Android / Realme touch test.
+- Full PWA offline audit and install test.
+
+Known product limitations:
+- Woodpecker repetition mode, Advent event, engine sparring and full Blunder Shield remain planned.
+- Coach motif analytics are a UI foundation; motif-tagged performance data is not yet available.
+- Endgame Lab is a starter curriculum, not a complete endgame course.

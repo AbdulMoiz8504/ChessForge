@@ -1,0 +1,9 @@
+{
+  "name": "ChessForge — Chess Training Platform V33",
+  "short_name": "ChessForge",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#171717",
+  "theme_color": "#171717",
+  "description": "A focused chess training and game-analysis workspace."
+}

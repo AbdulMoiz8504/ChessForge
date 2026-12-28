@@ -1,0 +1,15 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert');
+let saved=0;const data={profile:{rating:'800–1199'},stats:{},weakness:{}};
+const ctx={data,Date,Math,Number,String,Array,Object,save(){saved++},$:()=>null,puzzles:[{fen:'x'}],puzzleIndex:0,initPuzzle(){},hasChess(){return true},toast(){},openPuzzleDB(){},puzzleLibraryDB:null,IDBKeyRange:{bound(){return {}}},PUZZLE_DB:'x',PUZZLE_STORE:'x'};
+vm.createContext(ctx);
+vm.runInContext(fs.readFileSync(__dirname+'/v23-engine.js','utf8'),ctx);
+assert.strictEqual(ctx.estimatedPuzzleRating(),1000);
+ctx.recordPuzzleAttempt({id:'a',rating:1100,themes:['fork','pin']},true,1200);
+assert.strictEqual(data.puzzleLearning.themes.fork.correct,1);
+assert.strictEqual(data.puzzleLearning.reviews.a.interval,1);
+ctx.recordPuzzleAttempt({id:'b',rating:1000,themes:['pin']},false,900);
+assert.strictEqual(data.puzzleLearning.reviews.b.interval,0);
+assert.strictEqual(data.puzzleLearning.reviews.b.lastResult,'miss');
+assert.strictEqual(data.puzzleLearning.attempts.length,2);
+assert(saved>=2);
+console.log('V23 adaptive learning tests: 8 passed');

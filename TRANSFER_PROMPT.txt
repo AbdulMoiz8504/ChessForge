@@ -1,0 +1,7 @@
+Continue ChessForge from the V26 development working copy, using V25 as its confirmed baseline. Read CHESSFORGE_HANDOVER.md, VERSION_NOTES.md, PROJECT_PARTS_AND_COMPLETION.md and PUZZLE_DATASET.md first. Do not rebuild from scratch.
+
+V26 work so far: IndexedDB remains primary with the existing database/schema preserved; OPFS JSONL, bounded LocalStorage and temporary memory fallbacks were added. JSON array, JSONL/NDJSON and CSV imports use the storage abstraction. Rating and theme filters are intersected. Adaptive selection uses the storage abstraction. When chess.js is loaded, imported complete UCI lines are validated before acceptance. The exact 12 supplied piece PNGs from pics.zip have been restored and byte-verified.
+
+Automated VM/static checks pass; browser and Android QA are NOT completed. Chromium headless timed out in the current environment. OPFS currently reconstructs its record map in memory and is not yet a production-scale alternative for a multi-million-row corpus. LocalStorage and memory are intentionally bounded. Import resumability/checksums and full corpus QA remain outstanding.
+
+Next: complete browser runtime tests for IndexedDB and OPFS, test cancel/quota/restart behaviour, benchmark large imports, verify data preservation, inspect actual UI and board dragging on Android 15 / Realme, then finalize V26. Do not proceed to V27 until the V26 release gates pass.

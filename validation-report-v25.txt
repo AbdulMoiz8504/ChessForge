@@ -1,0 +1,18 @@
+CHESSFORGE V25 VALIDATION REPORT
+
+PASS: inline JavaScript syntax check (node --check)
+PASS: HTML parser
+PASS: no duplicate HTML IDs found
+PASS: 10 static regression assertions (IndexedDB diagnostics, starter fallback, data preservation, no auto-delete, piece scale, black-piece styling)
+PASS: IndexedDB schema remains version 2 and existing store contract unchanged
+PASS: package includes all 12 supplied piece sprites and prior project assets
+PASS: six black sprites retain their original alpha silhouettes and transparent cut-outs; recoloured to a charcoal gradient with a restrained dark outline
+PASS: ZIP integrity
+
+NOT PERFORMED:
+- Live Chromium IndexedDB failure reproduction; headless browser runtime is not available/reliable in this build session.
+- Realme RMX3760 / Android 15 touch and visual verification.
+- Pixel-by-pixel comparison on the user's device.
+
+IMPORTANT:
+The browser message "Internal error opening backing store for indexedDB.open" indicates a browser storage backend failure. V25 keeps puzzle training available by falling back to built-in validated puzzles. It does not delete or reset the imported puzzle database. A persistent browser-level failure may require browser storage troubleshooting; back up data before any manual site-data reset.

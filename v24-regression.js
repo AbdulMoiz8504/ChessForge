@@ -1,0 +1,35 @@
+const fs = require('fs');
+const vm = require('vm');
+const html = fs.readFileSync(__dirname + '/../index.html', 'utf8');
+const script = [...html.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/gi)].map(x => x[1]).join('\n');
+function extract(name, nextName) {
+  const a = script.indexOf('function ' + name + '(');
+  if (a < 0) throw new Error('Missing function ' + name);
+  const b = script.indexOf('\nfunction ' + nextName + '(', a + 1);
+  if (b < 0) throw new Error('Missing next function ' + nextName);
+  return script.slice(a, b);
+}
+const parserCode = extract('puzzleCsvRow', 'normalizeLibraryPuzzle') + '\n' + extract('normalizeLibraryPuzzle', 'readFileSlice');
+const sandbox = {};
+vm.createContext(sandbox);
+vm.runInContext(parserCode + '\nglobalThis.testNormalize=normalizeLibraryPuzzle;globalThis.testCSV=puzzleCsvRow;', sandbox);
+const fen = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
+const row = {PuzzleId:'sample-1',FEN:fen,Moves:'e2e4 e7e5',Rating:'1200',Themes:'opening middlegame'};
+const rec = sandbox.testNormalize(row);
+if (!rec || rec.id !== 'sample-1' || rec.moves.length !== 2 || rec.rating !== 1200) throw new Error('Lichess record normalization failed');
+const lower = sandbox.testNormalize({puzzleid:'lower-1',FEN:fen,MOVES:'e2e4 e7e5',RATING:'1100'});
+if (!lower || lower.id !== 'lower-1' || lower.rating !== 1100) throw new Error('Case-insensitive CSV header normalization failed');
+const alias = sandbox.testNormalize({id:'alias-1',fen,moves:['e2e4','e7e5'],elo:900,theme:'fork'});
+if (!alias || alias.rating !== 900 || alias.themes[0] !== 'fork') throw new Error('Custom JSON alias normalization failed');
+const cols = sandbox.testCSV('id,"hello, world",1200');
+if (cols.length !== 3 || cols[1] !== 'hello, world') throw new Error('Quoted CSV parsing failed');
+const drag = script.slice(script.indexOf('function attachBoardHandlers('), script.indexOf('\nfunction clearTouchDrag('));
+if (!drag.includes('translate3d(${ev.clientX-r.left-d.grabX}px,${ev.clientY-r.top-d.grabY}px,0)')) throw new Error('Board-relative drag transform missing');
+if (/d\.node\.style\.(left|top)\s*=/.test(drag)) throw new Error('Conflicting left/top drag offsets remain');
+if (!drag.includes("d.node.classList.remove('held','dragging')") || !drag.includes('place(d.node,d.from)')) throw new Error('Drag recovery path missing');
+if (!html.includes('transform:scale(.875)')) throw new Error('V25 reduced piece size missing');
+if (!html.includes("indexedDB.open(PUZZLE_DB,2)")) throw new Error('IndexedDB versioned index repair missing');
+if (!html.includes("typeof file.stream==='function'")) throw new Error('FileReader fallback selection missing');
+if (!html.includes('readFileSlice(file,offset')) throw new Error('Chunked FileReader fallback missing');
+if (!html.includes('new DecompressionStream(\'gzip\')')) throw new Error('Gzip decompression support missing');
+console.log('V24 compatibility regression checks: 12 passed (piece scale assertion aligned to V25 baseline)');

@@ -1,0 +1,19 @@
+CHESSFORGE V22 VALIDATION REPORT
+
+PASS
+- Extracted inline JavaScript passes Node.js syntax validation.
+- HTMLParser accepts the document.
+- 147 HTML IDs; no duplicate IDs.
+- CSS parser reports zero syntax errors.
+- Puzzle normalization regression tests: 5 passed (valid record, malformed FEN, malformed UCI, negative rating, excessive rating).
+- Board drag lifecycle/cache static assertions: 5 passed.
+- All 12 user-supplied piece PNG files decode successfully.
+- ZIP archive integrity check passed.
+
+NOT VERIFIED
+- Chromium headless DOM smoke test: timed out during Chromium startup; no DOM dump was produced.
+- Realme RMX3760 Android 15 touch test: not performed.
+- IndexedDB import, cancellation, persistence and quota behavior: not runtime-tested in a browser.
+- Chess.js CDN loading, Stockfish startup/evaluation, Chess.com API availability and Android APK packaging: not verified in this milestone.
+
+Interpretation: this is a static-validation milestone, not a device-certified or production release.

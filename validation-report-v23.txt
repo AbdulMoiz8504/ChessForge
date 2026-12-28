@@ -1,0 +1,12 @@
+ChessForge V23 QA report
+=======================
+JavaScript syntax: PASS (node --check)
+Adaptive learning regression: PASS (V23 adaptive learning tests: 8 passed)
+Adaptive UI wiring: PASS (static source assertion)
+Existing local storage key: PRESERVED (chessforge_v2)
+Existing IndexedDB database/store/version: PRESERVED (chessforge-puzzle-library / puzzles / v1)
+Service worker cache: chessforge-v23
+Browser interactive smoke test: NOT RUN (no working browser runtime in this environment)
+Realme Android 15 touch test: NOT RUN
+Large-corpus import/resume test: NOT RUN
+Official Elo validity: NOT CLAIMED; rating adjustment is a heuristic

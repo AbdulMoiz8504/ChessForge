@@ -1,0 +1,15 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert');
+const html=fs.readFileSync(__dirname+'/../index.html','utf8');
+const script=[...html.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/gi)].map(x=>x[1]).join('\n');
+assert(/async function findRandomLibraryPuzzle[\s\S]*?puzzleMatches\(rec,lo,hi,theme\)/.test(script),'random selector must apply shared matching predicate');
+assert(/async function loadLibraryPuzzle\(\)[\s\S]*?useStarterPuzzle\([\s\S]*?'nomatch'/.test(script),'no-match must have its own diagnostic');
+assert(/async function updatePuzzleStorageStatus\(\)[\s\S]*?imported puzzles/.test(script),'storage status must include active backend puzzle count');
+assert(/IDBKeyRange\.bound\(lo,hi,false,true\)/.test(script),'rating upper bound must be exclusive');
+const fn=script.match(/function puzzleMatches\(rec,lo,hi,theme\)\{[^}]+\}/)[0];
+const ctx={Number,String};vm.createContext(ctx);vm.runInContext(fn+';globalThis.match=puzzleMatches;',ctx);
+const sample={rating:1250,themes:['Fork','middlegame']};
+assert(ctx.match(sample,1000,1400,'fork'),'theme matching must be case-insensitive');
+assert(ctx.match(sample,1000,1400,'all'),'all-themes filter should match');
+assert(!ctx.match(sample,1400,1800,'fork'),'rating filter must still apply');
+assert(!ctx.match(sample,1000,1400,'pin'),'theme filter must still apply');
+console.log('V26 filter/diagnostic regression tests: 8 passed');
