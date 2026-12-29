@@ -1,4 +1,4 @@
-const CACHE='chessforge-v54';
+const CACHE='chessforge-v55';
 const FILES=["./","./index.html","./manifest.webmanifest","./README.txt","./PUZZLE_DATASET.md","./CHESSFORGE_HANDOVER.md","./PROJECT_PARTS_AND_COMPLETION.md","./VERSION_NOTES.md","./V27_BUILD_REPORT.md","./V31_BUILD_REPORT.md","./V32_BUILD_REPORT.md","./V33_BUILD_REPORT.md","./TRANSFER_PROMPT.txt","./assets/pieces/w-k.png","./assets/pieces/w-q.png","./assets/pieces/w-r.png","./assets/pieces/w-b.png","./assets/pieces/w-n.png","./assets/pieces/w-p.png","./assets/pieces/b-k.png","./assets/pieces/b-q.png","./assets/pieces/b-r.png","./assets/pieces/b-b.png","./assets/pieces/b-n.png","./assets/pieces/b-p.png"];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
